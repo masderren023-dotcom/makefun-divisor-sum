@@ -74,6 +74,9 @@ def factor(n, rng, out):
     factor(n // d, rng, out)
 
 
+RNG = Random(0x5EED)
+
+
 def sigma(n, cache):
     hit = cache.get(n)
     if hit is not None:
@@ -87,7 +90,7 @@ def sigma(n, cache):
             fac[p] = fac.get(p, 0) + 1
             x //= p
     if x > 1:
-        factor(x, Random(n), fac)
+        factor(x, RNG, fac)
     total = 1
     for p, e in fac.items():
         total *= (pow(p, e + 1) - 1) // (p - 1)
